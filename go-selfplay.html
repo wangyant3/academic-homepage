@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从零实现 AlphaZero 风格的自博弈系统，包含策略价值网络、PUCT 搜索、训练、模型评估和网页看板。">
+  <meta name="color-scheme" content="dark">
+  <title>9 路围棋自博弈 AI · 王彦同</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="alternate" hreflang="en" href="en/go-selfplay.html">
+</head>
+<body>
+  <a class="skip" href="#content">跳至正文</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">王彦同</a>
+      <nav aria-label="主导航"><a href="index.html#research">研究</a><a href="cv.html">简历</a>
+        <a class="language" lang="en" hreflang="en" href="en/go-selfplay.html">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content"><article class="detail">
+      <a class="text-link back" href="index.html#projects"><span aria-hidden="true">←</span> 返回首页</a>
+      <p class="meta">独立开发 · 策略价值网络与树搜索</p>
+      <h1>9 路围棋自博弈 AI</h1>
+      <p class="lead">从零实现 AlphaZero 风格的自博弈系统，包含策略价值网络、PUCT 搜索、训练、模型评估和网页看板。</p>
+      <div class="actions"><a class="button" href="./go-demo/index.html">试玩网页版 <span aria-hidden="true">↗</span></a></div>
+      <div class="detail-body"><section><h2>模型与训练</h2><p>用约 180 万参数的残差网络预测落子先验与局面价值。搜索使用 PUCT，自博弈生成训练样本。</p></section><section><h2>模型评估</h2><p>用 30、60、100 局的分阶段评估决定候选模型是否晋级，配合固定基准模型复评和回滚机制。</p></section><section><h2>网页版</h2><p>训练和试玩均为 9 路。项目对棋力的估计约为业余 5 级。网页版使用 G1410 擂主检查点，支持实时落点推荐，电脑落子采用浏览器版 PUCT 搜索。</p></section></div>
+    </article></main>
+  <footer class="wrap footer">
+    <span>王彦同 · 北京大学</span>
+    <a href="mailto:2400011322@stu.pku.edu.cn">邮件联系 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="description" content="9 路围棋，支持与 G1410 擂主模型对弈、双人对弈和实时落点推荐。" />
+  <title>弈 · 围棋</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9a860'/%3E%3Ccircle cx='25' cy='27' r='13' fill='%23131518'/%3E%3Ccircle cx='40' cy='39' r='13' fill='%23f4ede0'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app">
+    <a class="project-return" href="../go-selfplay.html">← 返回围棋项目</a>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandWood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8c486" />
+              <stop offset="1" stop-color="#c18c48" />
+            </linearGradient>
+            <radialGradient id="brandBlack" cx="32%" cy="26%" r="78%">
+              <stop offset="0" stop-color="#5c626b" />
+              <stop offset="48%" stop-color="#24272c" />
+              <stop offset="1" stop-color="#050607" />
+            </radialGradient>
+            <radialGradient id="brandWhite" cx="32%" cy="26%" r="82%">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="64%" stop-color="#f4ecdc" />
+              <stop offset="1" stop-color="#c8b99f" />
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#brandWood)" />
+          <g stroke="#7a5426" stroke-opacity=".32" stroke-width=".7">
+            <path d="M11 7V37M18 7V37M25 7V37M32 7V37M7 11H37M7 18H37M7 25H37M7 32H37" />
+          </g>
+          <circle cx="17" cy="17" r="7.6" fill="url(#brandBlack)" />
+          <circle cx="27" cy="27" r="7.6" fill="url(#brandWhite)" stroke="#b7a78a" stroke-width=".5" />
+          <ellipse cx="14.6" cy="14.2" rx="2" ry="1.25" fill="#fff" opacity=".32" transform="rotate(-28 14.6 14.2)" />
+        </svg>
+        <div class="brand__text">
+          <h1>弈</h1>
+          <span>围棋 · GO</span>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <span class="komi-chip">贴目 <b>7.5</b></span>
+        <button class="icon-btn" id="soundBtn" type="button" title="声音：开" aria-label="声音开关" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.2v5.6h3.7L13 19V5L7.7 9.2H4Z" />
+            <path class="sound-waves" d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8M18.8 6.1a8.3 8.3 0 0 1 0 11.8" />
+            <path class="sound-slash" d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
+        <button class="ghost-btn" id="rulesBtn" type="button">规则</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card players" aria-label="对局双方">
+          <div class="player" id="playerBlack">
+            <span class="stone black" aria-hidden="true"></span>
+            <span class="player__info">
+              <span class="player__name">黑棋</span>
+              <span class="player__role" id="roleBlack">你</span>
+            </span>
+            <span class="player__caps"><b id="capsBlack">0</b><small>提子</small></span>
+          </div>
+          <div class="player" id="playerWhite">
+            <span class="stone white" aria-hidden="true"></span>
+            <span class="player__info">
+              <span class="player__name">白棋</span>
+              <span class="player__role" id="roleWhite">电脑 · 标准</span>
+            </span>
+            <span class="player__caps"><b id="capsWhite">0</b><small>提子</small></span>
+          </div>
+        </section>
+
+        <section class="card settings" aria-label="对局设置">
+          <div class="field">
+            <div class="field__label"><span>对手</span></div>
+            <div class="segmented" id="modeSeg" role="group" aria-label="对手模式">
+              <button type="button" data-value="ai">人机</button>
+              <button type="button" data-value="pvp">双人</button>
+            </div>
+          </div>
+          <div class="field" id="levelField">
+            <div class="field__label"><span>电脑棋力</span></div>
+            <div class="segmented" id="levelSeg" role="group" aria-label="电脑棋力">
+              <button type="button" data-value="easy">轻松</button>
+              <button type="button" data-value="normal">标准</button>
+              <button type="button" data-value="strong">较强</button>
+            </div>
+          </div>
+          <div class="field" id="colorField">
+            <div class="field__label"><span>执子</span></div>
+            <div class="segmented" id="colorSeg" role="group" aria-label="执子颜色">
+              <button type="button" data-value="1">执黑</button>
+              <button type="button" data-value="2">执白</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="actions" aria-label="对局操作">
+          <button class="btn" id="undoBtn" type="button">悔棋 <kbd>U</kbd></button>
+          <button class="btn" id="passBtn" type="button">停一手 <kbd>P</kbd></button>
+          <button class="btn btn--quiet-danger" id="resignBtn" type="button">认输</button>
+          <button class="btn btn--primary" id="newBtn" type="button">重新开始</button>
+        </section>
+
+        <section class="card log" aria-label="棋谱">
+          <header class="log__head">
+            <h2>棋谱</h2>
+            <span id="moveCount">0 手</span>
+          </header>
+          <ol class="log__list" id="moveList"></ol>
+          <p class="log__empty" id="logEmpty">落子后，棋谱会按顺序出现在这里。</p>
+        </section>
+
+        <p class="sidebar__foot">中国规则 · 数子法 · 浏览器内推理</p>
+      </aside>
+
+      <section class="stage">
+        <div class="stage__head">
+          <div class="turn">
+            <span class="turn__stone stone black" id="turnStone" aria-hidden="true"></span>
+            <span class="turn__label" id="turnLabel">黑棋行棋</span>
+            <span class="turn__hint" id="turnHint"></span>
+          </div>
+          <span class="stage__meta" id="metaText">9 路 · 中国规则</span>
+        </div>
+
+        <div class="prediction-controls">
+          <button class="ghost-btn" id="recommendToggle" type="button" aria-pressed="true">实时推荐</button>
+          <span id="recommendStatus" role="status"></span>
+        </div>
+        <p class="champion-info">擂主 G1410 · 项目估计约业余 5 级</p>
+        <div class="board-shell" id="boardShell">
+          <div class="board-frame">
+            <canvas id="board" width="720" height="720" aria-label="围棋棋盘"></canvas>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <section class="score-panel" id="scorePanel" hidden aria-label="终局判定">
+          <div class="score-panel__body">
+            <div class="score-panel__intro">
+              <h2>终局判定</h2>
+              <p id="scoreHint">点击棋盘上的死子进行标记</p>
+            </div>
+            <div class="score-panel__scores">
+              <div class="score-line">
+                <span class="stone black" aria-hidden="true"></span>
+                <span class="score-line__name">黑棋</span>
+                <span class="score-line__detail" id="blackDetail">0 子 + 0 地</span>
+                <b id="blackTotal">0</b>
+              </div>
+              <div class="score-line">
+                <span class="stone white" aria-hidden="true"></span>
+                <span class="score-line__name">白棋</span>
+                <span class="score-line__detail" id="whiteDetail">0 子 + 0 地 + 6.5 贴</span>
+                <b id="whiteTotal">0</b>
+              </div>
+            </div>
+          </div>
+          <div class="score-panel__foot">
+            <p class="score-panel__verdict" id="scoreVerdict">—</p>
+            <div class="score-panel__actions">
+              <button class="btn" id="resumeBtn" type="button">继续对弈</button>
+              <button class="btn btn--primary" id="confirmScoreBtn" type="button">确认结算</button>
+              <button class="btn btn--primary" id="replayBtn" type="button" hidden>再来一局</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="stage__foot">
+          <span id="hintText">点击交叉点落子</span>
+          <span class="stage__keys" id="keyHints"><kbd>U</kbd> 悔棋 <kbd>P</kbd> 停一手</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" type="button" aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="champion-assets.js"></script>
+  <script src="champion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

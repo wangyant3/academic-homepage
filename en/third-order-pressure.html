@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I expand the incompressible Euler equations in gust amplitude for a transverse sinusoidal gust passing over a fixed flat plate. The classical Sears solution gives the first-order baseline. Symmetry makes the second-order pressure jump vanish, while the second-order velocity couples with the first-order disturbance to produce cubic corrections at the fundamental and third harmonic.">
+  <meta name="color-scheme" content="dark">
+  <title>Third-order pressure jump in a gust</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="alternate" hreflang="zh-CN" href="../third-order-pressure.html">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/research.css">
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="../assets/katex/auto-render.min.js"></script>
+  <script defer src="../assets/math.js"></script>
+<script defer src="../assets/pressure-data.js"></script>
+<script defer src="../assets/pressure-interactive.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">Yantong Wang</a>
+      <nav aria-label="Main navigation"><a href="index.html#research">Research</a><a href="cv.html">CV</a>
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="../third-order-pressure.html">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content"><article class="research-detail">
+      <a class="text-link back" href="index.html#research"><span aria-hidden="true">←</span> Back to research</a>
+      <h1>Third-order pressure jump in a gust</h1>
+      <p class="lead">I expand the incompressible Euler equations in gust amplitude for a transverse sinusoidal gust passing over a fixed flat plate. The classical Sears solution gives the first-order baseline. Symmetry makes the second-order pressure jump vanish, while the second-order velocity couples with the first-order disturbance to produce cubic corrections at the fundamental and third harmonic.</p>
+      <section class="research-panel" id="pressure-plot">
+      <h2>Explore the chordwise pressure jump</h2>
+      <p>The curves loop through one phase cycle. Adjust the wavenumber and gust amplitude to compare the linear response and cubic correction.</p>
+      <form class="plot-controls" aria-label="Pressure plot parameters">
+        <label>Wavenumber <select id="gust-k"><option value="1">K = 1</option><option value="4" selected>K = 4</option></select></label>
+        <label>Gust amplitude <output id="amplitude-readout" for="gust-amplitude">0.15</output><input id="gust-amplitude" type="range" min="0" max="0.2" step="0.005" value="0.15"></label>
+        <div class="plot-phase"><span>Phase Kt</span><span id="phase-readout">0°</span><button type="button" id="gust-playback" aria-controls="linear-plot cubic-plot">Pause</button></div>
+      </form>
+      <figure class="flow pressure-figure">
+        <div class="plot-legend"><span>Linear</span><span>Linear + cubic</span></div>
+        <div class="plot-grid">
+          <div><h3>Linear and cubic-corrected</h3><canvas id="linear-plot" role="img" aria-label="Pressure-jump comparison curves"></canvas></div>
+          <div><h3>Cubic term · independent axis</h3><canvas id="cubic-plot" role="img" aria-label="Cubic correction curve"></canvas></div>
+        </div>
+        <figcaption>Horizontal axis: normalized chord position \(\xi=(x+1)/2\).<span id="ratio"></span></figcaption>
+      </figure>
+      <noscript><p>The interactive plot requires JavaScript.</p></noscript>
+    </section>
+    </article></main>
+  <footer class="wrap footer">
+    <span>Yantong Wang · Peking University</span>
+    <a href="mailto:2400011322@stu.pku.edu.cn">Email me <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

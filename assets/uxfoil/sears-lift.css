@@ -1,0 +1,75 @@
+.lift-explanations {
+  color: var(--soft);
+  padding-inline-start: 1.4rem;
+}
+
+.lift-explanations li + li { margin-top: .35rem; }
+.lift-explanations strong { color: var(--text); }
+
+.sears-lift {
+  margin-block: 1.15rem;
+  padding: clamp(.65rem, 2vw, 1.1rem);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: #16232c;
+}
+
+.sears-lift > p { margin: 0 0 .8rem; font-size: .9rem; }
+.sears-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sears-panel { margin: 0; }
+.sears-panel figcaption { margin: 0; color: var(--text); font-size: .95rem; font-weight: 650; }
+.sears-panel svg { display: block; width: 100%; }
+.sears-panel text { fill: var(--soft); font-size: 12px; }
+.sears-panel .gridline { stroke: #3a4c57; stroke-width: 1; }
+.sears-panel .baseline { stroke: #7c8c95; stroke-width: 1; }
+.sears-panel path {
+  fill: none;
+  stroke: var(--curve);
+  stroke-width: 2.3;
+  stroke-dasharray: var(--dash, none);
+  stroke-linecap: round;
+}
+
+.sears-lift .quasi-steady { --curve: #a5d8cc; }
+.sears-lift .added-mass { --curve: #f3bf82; --dash: 6 4; }
+.sears-lift .wake-lift { --curve: #aebcf8; --dash: 1 4; }
+.sears-lift .total-lift { --curve: #a5d8cc; }
+.sears-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .8rem;
+  margin: .25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--soft);
+  font-size: .82rem;
+}
+
+.sears-key li::before {
+  display: inline-block;
+  width: 1.15rem;
+  margin-inline-end: .3rem;
+  border-top: 2px solid var(--curve);
+  vertical-align: middle;
+  content: "";
+}
+
+.sears-key .added-mass::before { border-top-style: dashed; }
+.sears-key .wake-lift::before { border-top-style: dotted; }
+.sears-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .35rem 1rem;
+  margin-top: 1rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.sears-control output { font-variant-numeric: tabular-nums; color: var(--accent); }
+.sears-control input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+.sears-control input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (max-width: 42rem) {
+  .sears-panels { grid-template-columns: 1fr; }
+}

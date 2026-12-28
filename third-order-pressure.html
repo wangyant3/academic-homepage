@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="横向正弦阵风掠过固定薄平板时，我从不可压缩 Euler 方程出发，按阵风幅值逐阶展开流场。一阶响应以经典 Sears 解为基线。对称性使二阶板面压差为零，但二阶速度与一阶扰动耦合，产生基频和三次谐波上的三阶压差修正。">
+  <meta name="color-scheme" content="dark">
+  <title>二维阵风中的三阶压差</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="alternate" hreflang="en" href="en/third-order-pressure.html">
+  <link rel="stylesheet" href="./assets/katex/katex.min.css">
+  <link rel="stylesheet" href="./assets/research.css">
+  <script defer src="./assets/katex/katex.min.js"></script>
+  <script defer src="./assets/katex/auto-render.min.js"></script>
+  <script defer src="./assets/math.js"></script>
+<script defer src="./assets/pressure-data.js"></script>
+<script defer src="./assets/pressure-interactive.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至正文</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">王彦同</a>
+      <nav aria-label="主导航"><a href="index.html#research">研究</a><a href="cv.html">简历</a>
+        <a class="language" lang="en" hreflang="en" href="en/third-order-pressure.html">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content"><article class="research-detail">
+      <a class="text-link back" href="index.html#research"><span aria-hidden="true">←</span> 返回科研主页</a>
+      <h1>二维阵风中的三阶压差</h1>
+      <p class="lead">横向正弦阵风掠过固定薄平板时，我从不可压缩 Euler 方程出发，按阵风幅值逐阶展开流场。一阶响应以经典 Sears 解为基线。对称性使二阶板面压差为零，但二阶速度与一阶扰动耦合，产生基频和三次谐波上的三阶压差修正。</p>
+      <section class="research-panel" id="pressure-plot">
+      <h2>沿弦压差交互图</h2>
+      <p>曲线随相位循环播放。调整波数和阵风幅值，比较线性响应与三阶修正。</p>
+      <form class="plot-controls" aria-label="压差图参数">
+        <label>波数 <select id="gust-k"><option value="1">K = 1</option><option value="4" selected>K = 4</option></select></label>
+        <label>阵风幅值 <output id="amplitude-readout" for="gust-amplitude">0.15</output><input id="gust-amplitude" type="range" min="0" max="0.2" step="0.005" value="0.15"></label>
+        <div class="plot-phase"><span>相位 Kt</span><span id="phase-readout">0°</span><button type="button" id="gust-playback" aria-controls="linear-plot cubic-plot">暂停</button></div>
+      </form>
+      <figure class="flow pressure-figure">
+        <div class="plot-legend"><span>一阶</span><span>一阶 + 三阶</span></div>
+        <div class="plot-grid">
+          <div><h3>线性与三阶修正</h3><canvas id="linear-plot" role="img" aria-label="压差对照曲线"></canvas></div>
+          <div><h3>三阶项 · 独立纵轴</h3><canvas id="cubic-plot" role="img" aria-label="三阶修正曲线"></canvas></div>
+        </div>
+        <figcaption>横轴为归一化弦向位置 \(\xi=(x+1)/2\)。<span id="ratio"></span></figcaption>
+      </figure>
+      <noscript><p>交互图需要 JavaScript。</p></noscript>
+    </section>
+    </article></main>
+  <footer class="wrap footer">
+    <span>王彦同 · 北京大学</span>
+    <a href="mailto:2400011322@stu.pku.edu.cn">邮件联系 <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
