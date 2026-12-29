@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我是北京大学物理学院物理学本科生，主要研究流体声学和非定常空气动力学，关注阵风作用下的翼型响应。我用理论推导和数值计算研究流动问题，也独立开发过基于自博弈的围棋 AI。">
+  <meta name="description" content="北京大学物理学院物理学本科生，主要研究流体声学和非定常空气动力学，关注阵风作用下的翼型响应。采用理论推导和数值计算研究流动问题，并独立开发了基于自博弈的围棋 AI。">
   <meta name="color-scheme" content="dark">
   <title>王彦同</title>
   <link rel="stylesheet" href="./assets/site.css">
@@ -29,7 +29,7 @@
         <p class="meta">北京大学物理学院 · 物理学</p>
         <h1>王彦同</h1>
         <p class="subtitle">流体声学与非定常空气动力学</p>
-        <p class="intro-text">我是北京大学物理学院物理学本科生，主要研究流体声学和非定常空气动力学，关注阵风作用下的翼型响应。我用理论推导和数值计算研究流动问题，也独立开发过基于自博弈的围棋 AI。</p>
+        <p class="intro-text">北京大学物理学院物理学本科生，主要研究流体声学和非定常空气动力学，关注阵风作用下的翼型响应。采用理论推导和数值计算研究流动问题，并独立开发了基于自博弈的围棋 AI。</p>
         <div class="actions">
           <span>2400011322@stu.pku.edu.cn</span>
           <a class="text-link" href="cv.html">查看简历 <span aria-hidden="true">→</span></a>
@@ -47,7 +47,7 @@
       <div>
         <p class="meta">气动声学</p>
         <h3><a href="propeller-synchrophasing.html">多旋翼同步相位降噪</a></h3>
-        <p>研究如何利用旋翼之间的相位差，通过声压相消同时降低多个叶片通过频率上的音调噪声。</p>
+        <p>研究同一组旋翼相位能否同时降低多个频率的噪声。在四旋翼算例中，三个观测点的叶片通过基频和二次谐波声压级均有下降。</p>
       </div>
       <a class="row-link" href="propeller-synchrophasing.html" aria-label="多旋翼同步相位降噪"><span aria-hidden="true">↗</span></a>
     </article>
@@ -55,27 +55,17 @@
       <div>
         <p class="meta">计算空气动力学</p>
         <h3><a href="uxfoil.html">U-XFOIL 非定常翼型分析</a></h3>
-        <p>基于工业常用的定常翼型设计程序 XFOIL，拓展出非定常 U-XFOIL，用尾迹涡分布建模非定常效应。对边界层和外部流场建模，并计算翼面压强分布。</p>
+        <p>将 XFOIL 拓展到时变来流，研究尾迹如何影响翼面压强和升力。在 NACA 0012 算例中，随来流振荡频率升高，升力振幅减小，相位由滞后转为超前。</p>
       </div>
       <a class="row-link" href="uxfoil.html" aria-label="U-XFOIL 非定常翼型分析"><span aria-hidden="true">↗</span></a>
-    <figure class="flow research-figure airfoil-figure">
-      <div class="plot-legend"><span>XFOIL 准定常</span><span>非定常建模</span></div>
-      <img src="./assets/uxfoil-lift-history.png" width="1184" height="528" alt="第六周期内的准定常和非定常升力系数对比，非定常曲线振幅更小。" loading="lazy">
-      <figcaption>NACA 0012，\(Re=10^6\)，攻角振幅 \(5^\circ\)，\(k=0.30\)。两条曲线使用相同的攻角时程。</figcaption>
-    </figure></article>
-      <article class="feature research-feature">
+    </article>
+      <article class="project-row">
       <div>
-        <p class="meta">不可压缩渐近流体力学</p>
+        <p class="meta">非定常空气动力学 · 理论与数值分析</p>
         <h3><a href="third-order-pressure.html">二维阵风中的三阶压差</a></h3>
-        <p>二维横向正弦阵风掠过零厚度平板。我以经典 Sears 模型的一阶响应为基础，按阵风幅值 G 逐阶求解高阶修正。对称性分析得到二阶压差为零的性质，二阶速度仍进入三阶源项。</p>
-        <dl class="equation-explanations"><div><dt>体积守恒</dt><dd><div class="equation" tabindex="0">\[\nabla\cdot\boldsymbol u=0\]</div></dd></div><div><dt>压强驱动加速</dt><dd><div class="equation" tabindex="0">\[\partial_t\boldsymbol u+(\boldsymbol u\cdot\nabla)\boldsymbol u=-\nabla P\]</div></dd></div><div><dt>阵风随流传播</dt><dd><div class="equation" tabindex="0">\[\boldsymbol u_g=(1,G\sin[K(x+1-t)])\]</div></dd></div><div><dt>板面不透流</dt><dd><div class="equation" tabindex="0">\[v(x,0^\pm,t)=0\]</div></dd></div><div><dt>基流叠加扰动</dt><dd><div class="equation" tabindex="0">\[\boldsymbol u=\boldsymbol e_x+G\boldsymbol u_1+G^2\boldsymbol u_2+G^3\boldsymbol u_3+\cdots\]</div></dd></div><div><dt>压强按幅值展开</dt><dd><div class="equation" tabindex="0">\[P=GP_1+G^2P_2+G^3P_3+\cdots\]</div></dd></div><div><dt>压差只含奇数阶</dt><dd><div class="equation" tabindex="0">\[\Delta C_p=2\big[G\Delta P_1+G^3\Delta P_3+O(G^5)\big]\]</div></dd></div></dl>
-        <a class="text-link" href="third-order-pressure.html">查看研究摘要和交互曲线 <span aria-hidden="true">→</span></a>
+        <p>研究阵风增强时，平板两侧的压差如何偏离线性预测。在对称来流条件下，二阶压差为零，三阶效应既改变基频响应，也产生三次谐波。</p>
       </div>
-      <figure class="flow research-figure">
-      <div class="plot-legend"><span>一阶</span><span>一阶 + 三阶</span></div>
-      <img src="./assets/pressure-k4.png" width="1184" height="752" alt="上图比较经典一阶压差和加上三阶修正后的沿弦压差，下图单独放大三阶修正量。">
-      <figcaption>\(K=4,\ G=0.4,\ Kt=0\)，显示 \(0.1\leq x/c\leq1\)。上图对比一阶基线与叠加三阶修正后的板面压差，下图用独立纵轴显示三阶修正量。该幅值用于展示截断至三阶的模型响应。</figcaption>
-    </figure>
+      <a class="row-link" href="third-order-pressure.html" aria-label="二维阵风中的三阶压差"><span aria-hidden="true">↗</span></a>
     </article>
     </section>
     <section class="block" id="projects">

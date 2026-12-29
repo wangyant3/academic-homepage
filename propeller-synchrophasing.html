@@ -3,16 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="研究如何利用旋翼之间的相位差，通过声压相消同时降低多个叶片通过频率上的音调噪声。">
+  <meta name="description" content="通过理论建模，研究一组固定的旋翼相位差能否在不同观测位置同时降低多个频率的音调噪声。">
   <meta name="color-scheme" content="dark">
   <title>多旋翼同步相位降噪</title>
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="alternate" hreflang="en" href="en/propeller-synchrophasing.html">
-  <link rel="stylesheet" href="./assets/katex/katex.min.css">
-  <link rel="stylesheet" href="./assets/research.css">
-  <script defer src="./assets/katex/katex.min.js"></script>
-  <script defer src="./assets/katex/auto-render.min.js"></script>
-  <script defer src="./assets/math.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳至正文</a>
@@ -24,21 +19,14 @@
       </nav>
     </div>
   </header>
-  <main class="wrap" id="content"><article class="detail">
-      <a class="text-link back" href="index.html#research"><span aria-hidden="true">←</span> 返回首页</a>
-      <p class="meta">气动声学</p>
-      <h1>多旋翼同步相位降噪</h1>
-      <p class="lead">研究如何利用旋翼之间的相位差，通过声压相消同时降低多个叶片通过频率上的音调噪声。</p>
-      
-      <div class="detail-body"><section><h2>理论建模</h2><p>我负责理论建模与推导。以下从单旋翼声压出发，求出等间隔相位下的谐波相消条件。</p><figure class="flow propeller-geometry">
-      <img src="./assets/propeller-geometry.png" width="1184" height="592"
-        alt="左为四个双叶旋翼的俯视布置与初相位，右为含旋翼平面、三坐标轴及下方观测点的三维传播几何">
-      <figcaption>左图给出旋翼平面 \(z=0\) 的四个双叶旋翼及其初始方位角。算例中心坐标为 \((\pm9,\pm6)\) cm，桨叶半径为 \(7.62\) cm。右图用三维视角示意下方观测点 \(P\) 到阵列中心 \(O\) 的距离 \(r\)，以及到旋翼中心 \(O_m\) 的距离 \(r_m\)。观测点位置为示意。</figcaption>
-    </figure><ol class="propeller-derivation"><li><h3>单旋翼的谐波声压</h3><p>设每个旋翼有 \(B\) 片叶片，以角速度 \(\Omega\) 同向旋转。第 \(n\) 阶叶片通过谐波的角频率为 \(\omega_n=nB\Omega\)。论文采用下式表示旋翼 \(m\) 的复声压，实际声压取实部。\(A_{mn}\) 为方向性声源幅值，\((r_m,\theta_m,\phi_m)\) 为观测点相对该旋翼的球坐标，\(\theta_{m,0}\) 为叶片初始方位角，\(c_0\) 为声速。</p><div class="equation" tabindex="0">\[\begin{aligned}p_{mn}(t)&amp;=\frac{A_{mn}(\phi_m)}{r_m}\,e^{i\omega_n(t+r_m/c_0)}\\ &amp;\quad{}\times e^{inB(\theta_m-\pi/2)}\,e^{-inB\theta_{m,0}}.\end{aligned}\]</div></li><li><h3>叠加各旋翼并提取阵列因子</h3><p>线性叠加给出 \(P_n=\sum_m p_{mn}\)。在各旋翼载荷相近、观测方向差异可忽略的条件下，把方向性与传播因子近似为公共因子 \(C_n\)。其中传播近似要求距离差 \(\Delta_m=r_m-r\) 同时满足 \(\lvert\Delta_m\rvert/r\ll1\) 和 \(\lvert\omega_n\Delta_m/c_0\rvert\ll1\)，方位角差也要满足 \(nB\lvert\theta_m-\theta\rvert\ll1\)。</p><div class="equation" tabindex="0">\[\begin{gathered}\frac{e^{ik_nr_m}}{r_m}\simeq\frac{e^{ik_nr}}{r}\left(1+ik_n\Delta_m-\frac{\Delta_m}{r}\right),\quad k_n=\frac{\omega_n}{c_0},\\ P_n(t)\simeq C_n(t)\,S_n^{(M)},\quad S_n^{(M)}=\sum_{m=1}^{M}e^{-inB\theta_{m,0}}.\end{gathered}\]</div></li><li><h3>等间隔初相位与相消条件</h3><p>令叶片通过基频对应的相位 \(B\theta_{m,0}\) 在一圈内均匀分布。代入后得到公比 \(q=e^{-2\pi in/M}\) 的等比和。因为 \(q^M=1\)，只要 \(q\ne1\)，和就为零。若 \(q=1\)，每项均为 1。</p><div class="equation" tabindex="0">\[\begin{gathered}B\theta_{m,0}=\frac{2\pi(m-1)}{M},\\ S_n^{(M)}=\sum_{j=0}^{M-1}q^j=\begin{cases}0,&amp; M\nmid n,\\ M,&amp; M\mid n.\end{cases}\end{gathered}\]</div></li></ol><p>四个双叶旋翼的叶片初始方位角可取 \(0^\circ,45^\circ,90^\circ,135^\circ\)。在上述近似下，1–3 BPF 的阵列因子为零，4 BPF 的相量同向叠加。</p></section><section><h2>数值检验</h2><p>论文用四旋翼算例比较同步前后的频谱。数值流程由 OpenVSP 定义几何，XFOIL 计算翼型极曲线，VSP2WOPWOP 生成气动载荷输入，再由 PSU-WOPWOP 预测声压。图中对比三个观测位置的前三阶 BPF 声压级变化。</p><figure class="flow propeller-results">
-                <img src="./assets/propeller-bpf-results.png" width="1184" height="576"
-                  alt="三处观测点上前三阶叶片通过频率的声压级变化，第一、第二阶均降低。">
-                <figcaption>论文表 6 的数值结果。观测点坐标依次为 (0.5, 0.5, −1)、(5, 5, −10) 和 (50, 50, −100) 米。第三个观测点的 3BPF 接近频谱底噪。</figcaption>
-              </figure></section><section><h2>结果的适用范围</h2><p>初步数值结果在所列观测点的第一、第二阶 BPF 上均显示降噪，第三阶随观测位置变化更大。接近频谱底噪的条目无法量化。这些数值来自低保真模拟，载荷采用准定常近似，理想模型预测的第四阶能量增加也未在计算中复现。</p></section></div>
+  <main class="wrap" id="content"><article class="research-detail">
+      <a class="text-link back" href="index.html#research">← 返回科研主页</a>
+      <h1>多旋翼同步相位降噪</h1><p class="lead">通过理论建模，研究一组固定的旋翼相位差能否在不同观测位置同时降低多个频率的音调噪声。</p>
+      <figure class="flow propeller-geometry"><img src="./assets/propeller-geometry.png" width="1184" height="592" alt="四旋翼平面布置与三维观测几何">
+      <figcaption>左图为四个双叶旋翼的俯视图，标出各旋翼的初始方位角。右图中，r 和 rₘ 分别表示观测点 P 到阵列中心 O 和各旋翼中心 Oₘ 的距离。</figcaption></figure>
+      <p>四旋翼初步模拟显示，三个观测点的叶片通过基频和二次谐波声压级均有下降。三次谐波的变化更依赖观测位置。</p>
+      <figure class="flow propeller-results"><img src="./assets/propeller-bpf-results.png" width="1184" height="576" alt="三个观测点的前三阶谐波声压级变化">
+      <figcaption>同步相位控制前后的声压级变化，负值表示降噪。</figcaption></figure>
     </article></main>
   <footer class="wrap footer">
     <span>王彦同 · 北京大学</span>

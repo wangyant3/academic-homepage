@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study physics at Peking University. My research focuses on aeroacoustics and unsteady aerodynamics, especially how airfoils respond to gusts. I work with theoretical derivations and numerical models, and built a Go AI that learns through self-play.">
+  <meta name="description" content="Physics undergraduate at Peking University. Research focuses on aeroacoustics and unsteady aerodynamics, especially how airfoils respond to gusts. Projects include theoretical and numerical studies of fluid flow and an independently developed Go AI trained through self-play.">
   <meta name="color-scheme" content="dark">
   <title>Yantong Wang</title>
   <link rel="stylesheet" href="../assets/site.css">
@@ -29,7 +29,7 @@
         <p class="meta">School of Physics · Peking University</p>
         <h1>Yantong Wang</h1>
         <p class="subtitle">Aeroacoustics and unsteady aerodynamics</p>
-        <p class="intro-text">I study physics at Peking University. My research focuses on aeroacoustics and unsteady aerodynamics, especially how airfoils respond to gusts. I work with theoretical derivations and numerical models, and built a Go AI that learns through self-play.</p>
+        <p class="intro-text">Physics undergraduate at Peking University. Research focuses on aeroacoustics and unsteady aerodynamics, especially how airfoils respond to gusts. Projects include theoretical and numerical studies of fluid flow and an independently developed Go AI trained through self-play.</p>
         <div class="actions">
           <span>2400011322@stu.pku.edu.cn</span>
           <a class="text-link" href="cv.html">View CV <span aria-hidden="true">→</span></a>
@@ -47,7 +47,7 @@
       <div>
         <p class="meta">Aeroacoustics</p>
         <h3><a href="propeller-synchrophasing.html">Multirotor noise reduction through synchrophasing</a></h3>
-        <p>I study how phase offsets between propellers can reduce tonal noise at several blade-passing harmonics through destructive interference.</p>
+        <p>This project examines whether one set of rotor phases could reduce several tones at once. In a four-rotor simulation, sound levels fell at the blade-passing frequency and its second harmonic at all three observation points.</p>
       </div>
       <a class="row-link" href="propeller-synchrophasing.html" aria-label="Multirotor noise reduction through synchrophasing"><span aria-hidden="true">↗</span></a>
     </article>
@@ -55,27 +55,17 @@
       <div>
         <p class="meta">Computational aerodynamics</p>
         <h3><a href="uxfoil.html">Unsteady airfoil analysis with U-XFOIL</a></h3>
-        <p>U-XFOIL extends XFOIL, a widely used steady airfoil design tool, to model unsteady effects through the wake vorticity distribution. It models the boundary layer and the outer flow and computes the pressure distribution along the airfoil surface.</p>
+        <p>U-XFOIL extends XFOIL to investigate how wake history affects surface pressure and lift in time-varying flow. In NACA 0012 simulations, lift amplitude decreased with frequency and the response shifted from lag to lead relative to quasi-steady lift.</p>
       </div>
       <a class="row-link" href="uxfoil.html" aria-label="Unsteady airfoil analysis with U-XFOIL"><span aria-hidden="true">↗</span></a>
-    <figure class="flow research-figure airfoil-figure">
-      <div class="plot-legend"><span>XFOIL quasi-steady</span><span>Unsteady model</span></div>
-      <img src="../assets/uxfoil-lift-history.png" width="1184" height="528" alt="Quasi-steady and unsteady lift coefficients in cycle six, with a lower amplitude in the unsteady curve." loading="lazy">
-      <figcaption>NACA 0012 at \(Re=10^6\), incidence amplitude \(5^\circ\), and \(k=0.30\). Both curves use the same incidence history.</figcaption>
-    </figure></article>
-      <article class="feature research-feature">
+    </article>
+      <article class="project-row">
       <div>
-        <p class="meta">Asymptotic incompressible fluid mechanics</p>
+        <p class="meta">Unsteady aerodynamics · theory and computation</p>
         <h3><a href="third-order-pressure.html">Third-order pressure jump in a gust</a></h3>
-        <p>A transverse sinusoidal gust passes over a two-dimensional, zero-thickness plate. I use the classical first-order Sears response as the baseline and derive higher-order corrections in gust amplitude G. Symmetry analysis gives a zero quadratic pressure jump. Quadratic velocity still contributes to the cubic source.</p>
-        <dl class="equation-explanations"><div><dt>Volume conserved</dt><dd><div class="equation" tabindex="0">\[\nabla\cdot\boldsymbol u=0\]</div></dd></div><div><dt>Pressure force</dt><dd><div class="equation" tabindex="0">\[\partial_t\boldsymbol u+(\boldsymbol u\cdot\nabla)\boldsymbol u=-\nabla P\]</div></dd></div><div><dt>Advected gust</dt><dd><div class="equation" tabindex="0">\[\boldsymbol u_g=(1,G\sin[K(x+1-t)])\]</div></dd></div><div><dt>No penetration</dt><dd><div class="equation" tabindex="0">\[v(x,0^\pm,t)=0\]</div></dd></div><div><dt>Base + response</dt><dd><div class="equation" tabindex="0">\[\boldsymbol u=\boldsymbol e_x+G\boldsymbol u_1+G^2\boldsymbol u_2+G^3\boldsymbol u_3+\cdots\]</div></dd></div><div><dt>Pressure series</dt><dd><div class="equation" tabindex="0">\[P=GP_1+G^2P_2+G^3P_3+\cdots\]</div></dd></div><div><dt>Odd-order jump</dt><dd><div class="equation" tabindex="0">\[\Delta C_p=2\big[G\Delta P_1+G^3\Delta P_3+O(G^5)\big]\]</div></dd></div></dl>
-        <a class="text-link" href="third-order-pressure.html">Read the summary and explore the curves <span aria-hidden="true">→</span></a>
+        <p>This project examines how the pressure jump across a flat plate departs from the linear prediction as gusts strengthen. In the symmetric case, the quadratic term vanishes. The cubic response modifies the fundamental and introduces a third harmonic.</p>
       </div>
-      <figure class="flow research-figure">
-      <div class="plot-legend"><span>Linear</span><span>Linear + cubic</span></div>
-      <img src="../assets/pressure-k4.png" width="1184" height="752" alt="The upper panel compares the classical first-order chordwise pressure jump with the cubic-corrected result. The lower panel isolates the cubic correction.">
-      <figcaption>\(K=4,\ G=0.4,\ Kt=0\), shown over \(0.1\leq x/c\leq1\). The upper panel compares the first-order baseline with the cubic-corrected pressure jump. The lower panel isolates the correction. This amplitude illustrates the response of the model truncated at third order.</figcaption>
-    </figure>
+      <a class="row-link" href="third-order-pressure.html" aria-label="Third-order pressure jump in a gust"><span aria-hidden="true">↗</span></a>
     </article>
     </section>
     <section class="block" id="projects">
@@ -84,7 +74,7 @@
       <div>
         <p class="meta">Independent project · policy–value network and tree search</p>
         <h3><a href="go-selfplay.html">9×9 Go self-play AI</a></h3>
-        <p>I built an AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.</p>
+        <p>An independently developed AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.</p>
       </div>
       <a class="row-link" href="go-selfplay.html" aria-label="9×9 Go self-play AI"><span aria-hidden="true">↗</span></a>
     <div class="go-exhibits">

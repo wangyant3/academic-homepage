@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="横向正弦阵风掠过固定薄平板时，我从不可压缩 Euler 方程出发，按阵风幅值逐阶展开流场。一阶响应以经典 Sears 解为基线。对称性使二阶板面压差为零，但二阶速度与一阶扰动耦合，产生基频和三次谐波上的三阶压差修正。">
+  <meta name="description" content="以经典 Sears 线性响应为参照，研究二维横向正弦阵风增强时，薄平板两侧压差的变化。在这一对称构型下，二阶压差为零，最先出现的非线性修正为三阶。它既改变原有基频的响应，也引入三倍频率的波动，使压差随时间的变化偏离正弦曲线。">
   <meta name="color-scheme" content="dark">
   <title>二维阵风中的三阶压差</title>
   <link rel="stylesheet" href="./assets/site.css">
@@ -29,7 +29,21 @@
   <main class="wrap" id="content"><article class="research-detail">
       <a class="text-link back" href="index.html#research"><span aria-hidden="true">←</span> 返回科研主页</a>
       <h1>二维阵风中的三阶压差</h1>
-      <p class="lead">横向正弦阵风掠过固定薄平板时，我从不可压缩 Euler 方程出发，按阵风幅值逐阶展开流场。一阶响应以经典 Sears 解为基线。对称性使二阶板面压差为零，但二阶速度与一阶扰动耦合，产生基频和三次谐波上的三阶压差修正。</p>
+      <p class="lead">以经典 Sears 线性响应为参照，研究二维横向正弦阵风增强时，薄平板两侧压差的变化。在这一对称构型下，二阶压差为零，最先出现的非线性修正为三阶。它既改变原有基频的响应，也引入三倍频率的波动，使压差随时间的变化偏离正弦曲线。</p>
+      <figure class="flow">
+      <svg viewBox="0 0 600 206" style="display:block;width:100%;font-size:19px" role="img" aria-label="横向正弦阵风与固定平板">
+        <defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a4dacf"/></marker></defs>
+        <path d="M24 105H574" stroke="#738790" stroke-dasharray="5 5"/>
+        <path d="M24 46H128" stroke="#a4dacf" stroke-width="2.5" marker-end="url(#tip)"/>
+        <path d="M24 105 C64 36 104 36 144 105 S224 174 264 105 S344 36 384 105" stroke="#ffc170" fill="none" stroke-width="3"/>
+        <g stroke="#a4dacf" stroke-width="2" marker-end="url(#tip)">
+        <path d="M54 105v-39"/><path d="M114 105v-39"/><path d="M174 105v39"/><path d="M234 105v39"/><path d="M294 105v-39"/><path d="M354 105v-39"/>
+        </g>
+        <path d="M384 105H570" stroke="currentColor" stroke-width="6"/>
+        <g fill="currentColor" text-anchor="middle"><text x="77" y="32">来流 U∞</text><text x="202" y="190">横向阵风速度</text>
+        <text x="477" y="80">p⁺</text><text x="477" y="141">p⁻</text><text x="477" y="190">固定薄平板</text></g>
+      </svg>
+      <figcaption>阵风随来流向右传播。橙线表示某一时刻的横向速度分布，竖直箭头表示速度方向和大小。沿平板比较上下表面压强 p⁺ 与 p⁻。</figcaption></figure>
       <section class="research-panel" id="pressure-plot">
       <h2>沿弦压差交互图</h2>
       <p>曲线随相位循环播放。调整波数和阵风幅值，比较线性响应与三阶修正。</p>

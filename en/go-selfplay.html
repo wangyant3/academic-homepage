@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built an AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.">
+  <meta name="description" content="An independently developed AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.">
   <meta name="color-scheme" content="dark">
   <title>9×9 Go self-play AI · Yantong Wang</title>
   <link rel="stylesheet" href="../assets/site.css">
@@ -23,7 +23,7 @@
       <a class="text-link back" href="index.html#projects"><span aria-hidden="true">←</span> Back to homepage</a>
       <p class="meta">Independent project · policy–value network and tree search</p>
       <h1>9×9 Go self-play AI</h1>
-      <p class="lead">I built an AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.</p>
+      <p class="lead">An independently developed AlphaZero-style system with a policy–value network, PUCT search, self-play training, model evaluation, and a browser dashboard.</p>
       <div class="actions"><a class="button" href="../go-demo/index.html">Play the browser edition (Chinese) <span aria-hidden="true">↗</span></a></div>
       <div class="detail-body"><section><h2>Model and training</h2><p>A residual network with about 1.8 million parameters predicts move priors and position values. PUCT search drives self-play to generate training examples.</p></section><section><h2>Model evaluation</h2><p>Candidate models are evaluated at 30, 60, and 100 games, with re-evaluation against a fixed reference model and support for rollback.</p></section><section><h2>Browser edition</h2><p>Training and play use a 9×9 board. The project estimates the model at around amateur 5 kyu. The browser edition runs the G1410 champion checkpoint for live move recommendations and uses browser-side PUCT search to select moves.</p></section></div>
     </article></main>
