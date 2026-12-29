@@ -9,11 +9,11 @@
 <section class="hero"><a href="index.html#research"><span aria-hidden="true">←</span> 返回科研主页</a><h1>U-XFOIL：从定常翼型到非定常尾迹</h1><p class="lead">同样的瞬时攻角下，翼型的升力会随此前的来流变化。U-XFOIL 在定常翼型分析程序 XFOIL 的基础上引入尾迹记忆效应，对边界层和外部流场建模，计算翼面压强分布。</p><p>边界层采用 XFOIL 的积分建模思路，用少量厚度和亏损量描述翼面附近的黏性流动。外流计算给出边界层边缘的速度，边界层对外流的排挤则通过等效源片反馈，从而影响翼面压强分布。</p><p>尾迹分成两部分独立推进。翼面束缚环量变化时，尾缘释放自由涡面元，早先脱落的涡面元随流向下游输运并继续诱导速度，使当前载荷保留对来流历史的响应。黏性尾迹的源片沿流量亏损的中心线推进，可在自由涡片卷曲时继续描述黏性亏损的下游演化。两部分通过诱导速度相互影响。</p><p>在 NACA 0012 翼型、攻角振幅 5° 的算例中，约化频率从 0.15 增至 0.50 时，升力系数振幅从 0.381 降至 0.272。与准定常响应相比，升力从滞后 10.6° 转为超前 8.7°。</p></section>
     <section class="block" id="results"><h2>来流变化与升力响应</h2>
     <figure class="full"><video id="flow" width="1026" height="648" autoplay muted loop playsinline preload="auto"
-      poster="./assets/uxfoil/steady-unsteady-vorticity.png" aria-label="同一 NACA 0012 翼型的定常和周期变向来流涡量云图，上下两图共用色标。">
-      <source src="./assets/uxfoil/steady-unsteady-vorticity.mp4" type="video/mp4">
+      poster="./assets/uxfoil/steady-unsteady-vorticity.png?v=a81a6fd054e2" aria-label="同一 NACA 0012 翼型的定常和周期变向来流涡量云图，上下两图共用色标。">
+      <source src="./assets/uxfoil/steady-unsteady-vorticity.mp4?v=42fb0dff77fc" type="video/mp4">
     </video>
     <button type="button" id="toggle" aria-controls="flow" data-pause="暂停" data-resume="继续" hidden>暂停</button>
-    <noscript><a href="./assets/uxfoil/steady-unsteady-vorticity.gif">打开涡量对照</a></noscript>
+    <noscript><a href="./assets/uxfoil/steady-unsteady-vorticity.gif?v=504d80602682">打开涡量对照</a></noscript>
   </figure>
     <p>OpenFOAM 流场对照。上图为定常来流，下图为方向周期变化的来流。</p>
     <h3>准定常与非定常升力系数对比</h3>

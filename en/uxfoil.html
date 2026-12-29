@@ -9,11 +9,11 @@
 <section class="hero"><a href="index.html#research"><span aria-hidden="true">←</span> Back to research</a><h1>U-XFOIL: From steady airfoil analysis to an unsteady wake</h1><p class="lead">An airfoil can experience different lift at the same instantaneous angle of attack depending on its flow history. U-XFOIL extends XFOIL to capture this wake memory and model the boundary layer and outer flow for surface pressure prediction.</p><p>The boundary-layer model follows XFOIL’s integral approach, using thickness and deficit quantities to describe the viscous flow near the surface. The outer-flow solution supplies the velocity at the edge of the boundary layer. An equivalent source sheet feeds the displacement effect back into the outer flow and changes the surface pressure distribution.</p><p>The wake evolves in two parts. As the bound circulation changes, the trailing edge sheds free vortex panels. Earlier panels convect downstream and continue to induce velocity, so the current load retains a dependence on the inflow history. A separate source sheet follows the centerline of the viscous flow deficit and describes its downstream evolution even when the free vortex sheet rolls up. The two parts interact through their induced velocities.</p><p>For a NACA 0012 airfoil at an incidence amplitude of 5°, increasing the reduced frequency from 0.15 to 0.50 lowered the lift coefficient amplitude from 0.381 to 0.272. Relative to quasi-steady lift, the response shifted from a 10.6° lag to an 8.7° lead.</p></section>
     <section class="block" id="results"><h2>Inflow and lift response</h2>
     <figure class="full"><video id="flow" width="1026" height="648" autoplay muted loop playsinline preload="auto"
-      poster="../assets/uxfoil/steady-unsteady-vorticity.png" aria-label="Steady and periodically forced vorticity fields around the same NACA 0012 on a shared colour scale.">
-      <source src="../assets/uxfoil/steady-unsteady-vorticity.mp4" type="video/mp4">
+      poster="../assets/uxfoil/steady-unsteady-vorticity.png?v=a81a6fd054e2" aria-label="Steady and periodically forced vorticity fields around the same NACA 0012 on a shared colour scale.">
+      <source src="../assets/uxfoil/steady-unsteady-vorticity.mp4?v=42fb0dff77fc" type="video/mp4">
     </video>
     <button type="button" id="toggle" aria-controls="flow" data-pause="Pause" data-resume="Resume" hidden>Pause</button>
-    <noscript><a href="../assets/uxfoil/steady-unsteady-vorticity.gif">Open vorticity comparison</a></noscript>
+    <noscript><a href="../assets/uxfoil/steady-unsteady-vorticity.gif?v=504d80602682">Open vorticity comparison</a></noscript>
   </figure>
     <p>OpenFOAM comparison of steady inflow (top) and periodically changing inflow direction (bottom).</p>
     <h3>Quasi-steady and unsteady lift coefficients</h3>
